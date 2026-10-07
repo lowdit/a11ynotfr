@@ -30,3 +30,15 @@ En **CI / production** : `config/production/hugo.toml` utilise `theme = ["github
 ## Relation avec bertrandkeller.github.io
 
 Voir [`docs/MIGRATION.md`](docs/MIGRATION.md) — corpus canonique ici, annonce sur le blog.
+
+## Connecteur ACT (plan)
+
+Pont entre les [ACT Rules W3C](https://www.w3.org/WAI/standards-guidelines/act/rules/) et les fiches auditeur / Nots : [`docs/CONNECTEUR-ACT.md`](docs/CONNECTEUR-ACT.md).
+
+## Qualité des démos et corrections
+
+Procédure de test (rot vs violation volontaire), pistes de correction, liens audit-kit et index RGAA : [`docs/QUALITE-DEMOS-ET-CORRECTIONS.md`](docs/QUALITE-DEMOS-ET-CORRECTIONS.md).
+
+## Vision aide à l’audit
+
+Repositionnement auditeur (doute, parcours débutant, liste RGAA Renater) : [`docs/VISION-AIDE-AUDIT.md`](docs/VISION-AIDE-AUDIT.md).
