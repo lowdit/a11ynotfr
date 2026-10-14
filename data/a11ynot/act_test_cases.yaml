@@ -1,0 +1,89 @@
+# Extraits HTML des Test Cases W3C ACT — source canonique sur chaque règle.
+# name_en = intitulé officiel W3C (affiché lang="en" pour les lecteurs d'écran).
+23a2a8:
+  w3c: "https://www.w3.org/WAI/standards-guidelines/act/rules/23a2a8/"
+  name_en: "Image has non-empty accessible name"
+  cases:
+    failed-img-no-alt:
+      result: failed
+      label: "Échec — image sans nom accessible"
+      html: '<img src="logo.png" />'
+      preview_html: '<img src="/a11ynot/a11yNot.svg" width="56" height="56" />'
+      preview_note: "L’image **s’affiche**, mais sans `alt` ni autre nom : les lecteurs d’écran n’ont **pas de libellé** pour la décrire."
+      related_not_id: F65
+    passed-img-with-alt:
+      result: passed
+      label: "Passé — alternative textuelle"
+      html: '<img src="logo.png" alt="Acme Corp logo" />'
+      preview_html: '<img src="/a11ynot/a11yNot.svg" width="56" height="56" alt="Logo a11yNot (exemple)" />'
+      preview_note: "Le texte **`alt`** fournit le nom accessible annoncé par l’AT."
+
+c487ae:
+  w3c: "https://www.w3.org/WAI/standards-guidelines/act/rules/c487ae/"
+  name_en: "Link has non-empty accessible name"
+  cases:
+    failed-empty-alt-in-link:
+      result: failed
+      label: "Échec — lien image sans nom accessible"
+      html: '<a href="/"><img alt="" src="logo.png" /></a>'
+      preview_html: '<a href="#"><img alt="" src="/a11ynot/a11yNot.svg" width="56" height="56" alt="" /></a>'
+      preview_note: "Vous voyez une **icône cliquable** ; avec `alt=\"\"`, le lien n’a **pas de nom** pour un lecteur d’écran (comme sur la démo Not F89)."
+      related_not_id: F89
+    passed-link-with-text:
+      result: passed
+      label: "Passé — nom accessible non vide"
+      html: '<a href="https://www.w3.org/WAI/"> Web Accessibility Initiative (WAI) </a>'
+      preview_html: '<a href="https://www.w3.org/WAI/" rel="noopener noreferrer"> Web Accessibility Initiative (WAI) </a>'
+      preview_note: "Le **texte du lien** constitue le nom accessible annoncé par l’AT."
+
+97a4e1:
+  w3c: "https://www.w3.org/WAI/standards-guidelines/act/rules/97a4e1/"
+  name_en: "Button has non-empty accessible name"
+  cases:
+    failed-button-empty-name:
+      result: failed
+      label: "Échec — bouton sans nom accessible"
+      html: '<button><img src="icon.png" alt="" /></button>'
+      preview_html: '<button type="button"><img src="/a11ynot/a11yNot.svg" width="32" height="32" alt="" /></button>'
+      preview_note: "Bouton **visible** (icône seule, `alt` vide) : l’AT n’a **pas de libellé** pour l’action."
+    passed-button-text:
+      result: passed
+      label: "Passé — texte visible dans le bouton"
+      html: '<button>Submit</button>'
+      preview_html: '<button type="button">Enregistrer</button>'
+      preview_note: "Le **texte du bouton** sert de nom accessible."
+
+2779a5:
+  w3c: "https://www.w3.org/WAI/standards-guidelines/act/rules/2779a5/"
+  name_en: "HTML page has non-empty title"
+  cases:
+    failed-empty-title:
+      result: failed
+      label: "Échec — élément title vide"
+      html: '<html lang="en"><head><title></title></head><body><p>Content</p></body></html>'
+      preview_html: '<p class="a11ynot-act-page-title-demo"><strong>Onglet du navigateur (simulation) :</strong> URL ou chaîne vide — <code>&lt;title&gt;&lt;/title&gt;</code> sans texte utile.</p>'
+      preview_note: "Peu visible dans la page : vérifier **l’onglet** ou le code source. Un `title` vide ne suffit pas."
+    passed-page-title:
+      result: passed
+      label: "Passé — title non vide"
+      html: '<html lang="en"><head><title>Product Page</title></head><body><p>Content</p></body></html>'
+      preview_html: '<p class="a11ynot-act-page-title-demo"><strong>Onglet (simulation) :</strong> Product Page — <code>&lt;title&gt;Product Page&lt;/title&gt;</code></p>'
+      preview_note: "Le **title** documente la page pour l’onglet et l’historique ; d’autres critères WCAG peuvent s’appliquer au contenu."
+
+e086e5:
+  w3c: "https://www.w3.org/WAI/standards-guidelines/act/rules/e086e5/"
+  name_en: "Form field has non-empty accessible name"
+  cases:
+    failed-input-no-name:
+      result: failed
+      label: "Échec — champ sans nom accessible"
+      html: '<input type="text" name="firstname" />'
+      preview_html: '<form><input type="text" name="firstname" /></form>'
+      preview_note: "Champ **visible** sans `<label>` associé ni `aria-label` utile — proche du motif [Not F68-1](/wcag/w3-f68-1/) (labels texte seuls)."
+      related_not_id: F68-1
+    passed-input-with-label:
+      result: passed
+      label: "Passé — label associé"
+      html: '<label for="firstname">First name</label><input id="firstname" type="text" name="firstname" />'
+      preview_html: '<form><label for="demo-first">Prénom</label><input id="demo-first" type="text" name="firstname" /></form>'
+      preview_note: "Le **label** programmatique fournit le nom du champ (autres tests RGAA/WCAG peuvent s’appliquer au formulaire)."

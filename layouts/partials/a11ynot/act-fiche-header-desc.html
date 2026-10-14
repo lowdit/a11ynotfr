@@ -1,0 +1,10 @@
+{{/* En-tête fiche ACT : résumé FR + intitulé officiel anglais (lecture AT) */}}
+{{- with .Description -}}
+<p class="page-header-desc">{{ . }}</p>
+{{- end -}}
+{{- with .Params.act_name_en -}}
+<p class="page-header-act-en">
+  <span class="a11ynot-act-en-label">{{ i18n "act_official_title_en" }} :</span>
+  <span lang="en">{{ . }}</span>
+</p>
+{{- end -}}

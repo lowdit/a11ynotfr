@@ -2,7 +2,7 @@
 title: "Échecs WCAG 2.0"
 description: "Exemples classés par critère — point d’entrée pour auditeurs."
 type: a11ynot
-layout: a11ynot
+layout: list
 menus:
   main:
     name: WCAG

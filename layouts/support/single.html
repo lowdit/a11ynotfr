@@ -1,0 +1,33 @@
+{{ define "main" }}
+{{- partial "utils/nav-depth" . -}}
+{{ partial "a11ynot/styles.html" . }}
+<div class="a11ynot-site container a11ynot-scope">
+  <section class="page-header">
+    <h1 class="page-header-title">{{ .Title }}</h1>
+    {{- if .Params.act_rule_id -}}
+    {{ partial "a11ynot/act-fiche-header-desc.html" . }}
+    {{- else -}}
+    {{- with .Description }}<p class="page-header-desc">{{ . | markdownify }}</p>{{ end }}
+    {{- end -}}
+    {{ partial "a11ynot/nav-primary.html" . }}
+  </section>
+  <p class="a11ynot-fiche-disclaimer">{{ i18n "fiche_disclaimer" | markdownify }}</p>
+  <article class="a11ynot-fiche-support markdown generic-single">
+    {{ .Content }}
+  </article>
+  {{- with .Params.a11ynot_id }}
+  {{- $wc := site.GetPage (printf "/wcag/w3-%s" (lower .)) }}
+  {{- with $wc }}
+  <p><a href="{{ .RelPermalink }}">{{ i18n "fiche_link_not" }}</a></p>
+  {{- end }}
+  {{- end }}
+  {{- with .Params.act_rule_id }}
+  <p class="a11ynot-act-w3c-link">
+    <a href="https://www.w3.org/WAI/standards-guidelines/act/rules/{{ . }}/" hreflang="en" lang="en">
+      {{- with $.Params.act_name_en }}{{ . }}{{ else }}{{ i18n "fiche_link_act" }}{{ end }}
+    </a>
+    <span lang="fr"> — {{ i18n "fiche_link_act_on_w3c" }}</span>
+  </p>
+  {{- end }}
+</div>
+{{ end }}

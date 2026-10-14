@@ -9,7 +9,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parents[1]
 WCAG_DIR = REPO / "content" / "wcag"
 OUT = REPO / "data" / "a11ynot" / "wcag_meta.yaml"
-LABELS_PATH = REPO / "data" / "a11ynot" / "failure_labels_fr.yaml"
+LABELS_PATH = REPO / "data" / "a11ynot" / "failure_labels.yaml"
 
 # Libellés WCAG 2.0 (réf. courante en audit FR / RGAA)
 SC_NAMES_FR: dict[str, str] = {

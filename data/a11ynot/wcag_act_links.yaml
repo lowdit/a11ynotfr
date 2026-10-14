@@ -1,0 +1,13 @@
+# WCAG SC → ACT rules (ids) + optional support paths — navigation aid, not exhaustive.
+sc:
+  "1.1.1":
+    act_rule_ids: ["23a2a8"]
+    support_notes: ["support/notes/f65"]
+    support_act: ["support/act/23a2a8"]
+  "2.4.4":
+    act_rule_ids: ["c487ae"]
+    support_notes: ["support/notes/f89"]
+    support_act: ["support/act/c487ae"]
+  "4.1.2":
+    act_rule_ids: ["c487ae"]
+    support_notes: ["support/notes/f89"]

@@ -4,6 +4,7 @@ defaultContentLanguage = "fr"
 locale = "fr-FR"
 ignoreLogs = ["warning-goldmark-raw-html"]
 theme = ["higo"]
+BaseURL = ""
 
 [frontmatter]
 date = [":filename", ":default"]
@@ -17,6 +18,9 @@ page = ["HTML"]
 moto = "Communauté auditeurs — comprendre les échecs, pas certifier un site réel"
 github = "https://github.com/lowdit/a11ynotfr"
 license = "MIT (code) · CC BY 4.0 (contenus éditoriaux)"
+supportSection = "support"
+rgaaTestsURL = "https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/"
+rawebTestsURL = "https://accessibilite.public.lu/fr/raweb1.1/referentiel-technique.html"
 
 [markup]
 [markup.goldmark]

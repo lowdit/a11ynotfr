@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Génère data/a11ynot/outils_meta.yaml et synchronise les titres FR des pages outils."""
+"""Génère data/a11ynot/tools_meta.yaml et synchronise les titres FR des pages tools."""
 
 from __future__ import annotations
 
@@ -7,9 +7,9 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-OUTILS_DIR = REPO / "content" / "outils"
-LABELS_PATH = REPO / "data" / "a11ynot" / "outils_labels_fr.yaml"
-OUT = REPO / "data" / "a11ynot" / "outils_meta.yaml"
+TOOLS_DIR = REPO / "content" / "tools"
+LABELS_PATH = REPO / "data" / "a11ynot" / "tool_labels.yaml"
+OUT = REPO / "data" / "a11ynot" / "tools_meta.yaml"
 WCAG_SC = REPO / "data" / "a11ynot" / "wcag_meta.yaml"
 
 
@@ -136,15 +136,15 @@ def wcag_lines(sc_list: list[str], sc_names: dict[str, str]) -> list[str]:
 
 
 def main() -> None:
-    if not OUTILS_DIR.is_dir():
-        raise SystemExit(f"Missing {OUTILS_DIR} — migrer le contenu outils d’abord.")
+    if not TOOLS_DIR.is_dir():
+        raise SystemExit(f"Missing {TOOLS_DIR} — migrer le contenu tools d’abord.")
 
     themes, labels = parse_labels_file()
     sc_names = load_sc_names()
     nots: dict[str, dict] = {}
     by_theme: dict[str, list[dict]] = {}
 
-    for path in sorted(OUTILS_DIR.glob("ax-*.md")):
+    for path in sorted(TOOLS_DIR.glob("ax-*.md")):
         meta, _body = parse_front_matter(path)
         tool_id = meta.get("a11ynot_id", "").upper() or path.stem.upper().replace("-", "_")
         if tool_id == "AX_TABLE_01A":
@@ -158,7 +158,7 @@ def main() -> None:
         theme = info.get("theme") or "aria"
         sc_list = info.get("wcag", [])
         slug = path.stem
-        url = f"/outils/{slug}/"
+        url = f"/tools/{slug}/"
         entry = {
             "tool_id": tool_id,
             "slug": slug,
@@ -229,7 +229,7 @@ def main() -> None:
 
     OUT.write_text("\n".join(lines) + "\n", encoding="utf-8")
     missing: list[str] = []
-    for p in OUTILS_DIR.glob("ax-*.md"):
+    for p in TOOLS_DIR.glob("ax-*.md"):
         meta, _ = parse_front_matter(p)
         tid = meta.get("a11ynot_id", "")
         if tid and tid not in labels:

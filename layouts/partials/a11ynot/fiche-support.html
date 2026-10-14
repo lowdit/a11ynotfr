@@ -1,0 +1,20 @@
+{{/* Support sheet — Markdown at content/{supportSection}/notes/{a11ynot_id}.md */}}
+{{- $id := .Params.a11ynot_id -}}
+{{- if $id -}}
+{{- $sec := site.Params.supportSection | default "support" -}}
+{{- $slug := lower $id -}}
+{{- $path := printf "/%s/notes/%s" $sec $slug -}}
+{{- with site.GetPage $path -}}
+<section class="a11ynot-fiche-support" aria-labelledby="a11ynot-fiche-support-title-{{ $slug }}">
+  <h2 id="a11ynot-fiche-support-title-{{ $slug }}" class="h3">{{ i18n "fiche_support_heading" }}</h2>
+  <p class="a11ynot-fiche-support-lead">{{ i18n "fiche_support_on_not_lead" | markdownify }}</p>
+  <p class="a11ynot-fiche-disclaimer">{{ i18n "fiche_disclaimer" | markdownify }}</p>
+  <div class="a11ynot-fiche-body markdown">
+    {{ .Content }}
+  </div>
+  <p class="a11ynot-fiche-standalone">
+    <a href="{{ .RelPermalink }}">{{ i18n "fiche_standalone_link" }}</a>
+  </p>
+</section>
+{{- end -}}
+{{- end -}}

@@ -1,0 +1,5 @@
+{{ partial "a11ynot/ref-chain-table.html" (dict
+  "index" site.Data.a11ynot.raweb_index
+  "refLabel" "RAWeb"
+  "testsURL" (site.Params.rawebTestsURL | default "https://accessibilite.public.lu/fr/raweb1.1/referentiel-technique.html")
+) }}

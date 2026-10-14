@@ -1,0 +1,51 @@
+{{/* Tableau partiel : test référentiel → WCAG → Nots / fiches support */}}
+{{- $idx := .index -}}
+{{- $refLabel := .refLabel | default "Référentiel" -}}
+{{- $testsURL := .testsURL | default "#" -}}
+{{- with $idx.tests }}
+<table class="a11ynot-rgaa-chain">
+  <caption>Index partiel {{ $refLabel }} → critères WCAG → ressources a11yNot ({{ $refLabel }} {{ $idx.version_ref | default "?" }}). Les numéros WCAG désignent les <strong>critères du référentiel W3C</strong>.</caption>
+  <thead>
+    <tr>
+      <th scope="col">Test {{ $refLabel }}</th>
+      <th scope="col">Critères WCAG</th>
+      <th scope="col">Démos Not</th>
+      <th scope="col">Fiches support</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{- range $testId, $row := . }}
+    <tr>
+      <th scope="row"><a href="{{ $testsURL }}">{{ $testId }}</a></th>
+      <td>
+        {{- with $row.wcag_sc }}
+        {{- range $i, $sc := . }}{{- if $i }}, {{ end }}<a href="{{ printf "/wcag/#wcag-%s" ($sc | anchorize) | relURL }}">{{ $sc }}</a>{{- end }}
+        {{- else }}—{{ end }}
+      </td>
+      <td>
+        {{- with $row.not_ids }}
+        {{- range $i, $nid := . }}{{- if $i }}, {{ end }}<a href="{{ printf "/wcag/w3-%s/" (lower $nid) | relURL }}"><code>{{ $nid }}</code></a>{{- end }}
+        {{- else }}—{{ end }}
+      </td>
+      <td>
+        {{- with $row.support_paths }}
+        {{- $links := slice -}}
+        {{- range . }}
+          {{- $p := site.GetPage (printf "/%s" .) -}}
+          {{- if $p }}
+            {{- $links = $links | append (dict "url" $p.RelPermalink "title" $p.Title) -}}
+          {{- end }}
+        {{- end }}
+        {{- if gt (len $links) 0 }}
+        {{- range $i, $lnk := $links }}
+          {{- if $i }}, {{ end -}}
+          <a href="{{ $lnk.url }}" aria-label="Fiche support : {{ $lnk.title }}">{{ $lnk.title }}</a>
+        {{- end }}
+        {{- else }}—{{ end }}
+        {{- else }}—{{ end }}
+      </td>
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+{{- end }}

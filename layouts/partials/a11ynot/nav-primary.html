@@ -1,0 +1,55 @@
+{{/* WCAG · Outils — Support · Référentiels — Guide · À propos · Contribuer */}}
+{{- $page := . -}}
+{{- $demos := slice -}}
+{{- $audit := slice -}}
+{{- $project := slice -}}
+{{- range site.Menus.main.ByWeight -}}
+  {{- if and (ge .Weight 2) (le .Weight 3) -}}
+    {{- $demos = $demos | append . -}}
+  {{- else if and (ge .Weight 5) (le .Weight 6) -}}
+    {{- $audit = $audit | append . -}}
+  {{- else if or (eq .Weight 4) (ge .Weight 8) -}}
+    {{- $project = $project | append . -}}
+  {{- end -}}
+{{- end -}}
+<nav class="a11ynot-nav a11ynot-nav--primary" aria-label="{{ i18n "nav_primary_aria" }}">
+  {{- if gt (len $demos) 0 }}
+  <ul class="a11ynot-nav-list a11ynot-nav-list--segment">
+    {{- range $demos }}
+    <li>
+      <a href="{{ .URL | relURL }}"
+        {{- if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end -}}
+      >{{ .Name }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- if and (gt (len $demos) 0) (gt (len $audit) 0) }}
+  <span class="a11ynot-nav-separator" aria-hidden="true">—</span>
+  {{- end }}
+  {{- if gt (len $audit) 0 }}
+  <ul class="a11ynot-nav-list a11ynot-nav-list--segment">
+    {{- range $audit }}
+    <li>
+      <a href="{{ .URL | relURL }}"
+        {{- if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end -}}
+      >{{ .Name }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- if and (or (gt (len $demos) 0) (gt (len $audit) 0)) (gt (len $project) 0) }}
+  <span class="a11ynot-nav-separator" aria-hidden="true">—</span>
+  {{- end }}
+  {{- if gt (len $project) 0 }}
+  <ul class="a11ynot-nav-list a11ynot-nav-list--segment">
+    {{- range $project }}
+    <li>
+      <a href="{{ .URL | relURL }}"
+        {{- if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end -}}
+      >{{ .Name }}</a>
+    </li>
+    {{- end }}
+  </ul>
+  {{- end }}
+</nav>

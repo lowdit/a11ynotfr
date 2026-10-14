@@ -1,0 +1,31 @@
+# Index partiel RAWeb — mêmes ponts que rgaa_index tant que les tests sont alignés (web).
+version_ref: "1.1"
+
+tests:
+  "1.1.1":
+    coverage: illustration
+    wcag_sc: ["1.1.1"]
+    not_ids: ["F65"]
+    support_paths:
+      - "support/notes/f65"
+      - "support/act/23a2a8"
+  "6.1.1":
+    coverage: partiel
+    wcag_sc: ["2.4.4", "4.1.2"]
+    not_ids: ["F89"]
+    support_paths:
+      - "support/notes/f89"
+      - "support/act/c487ae"
+  "6.1.4":
+    coverage: partiel
+    wcag_sc: ["2.4.4", "4.1.2"]
+    not_ids: ["F89"]
+    support_paths:
+      - "support/notes/f89"
+      - "support/act/c487ae"
+  "11.10.1":
+    coverage: situation
+    wcag_sc: ["3.3.2"]
+    not_ids: []
+    support_paths:
+      - "support/situations/identity-field-format"

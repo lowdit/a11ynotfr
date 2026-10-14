@@ -2,16 +2,20 @@
 
 | Libellé | Sens |
 | --- | --- |
-| **Existant** | Corpus Not (~2016), guide auditeur, index WCAG 2.0 / AX_* — **publié** |
-| **Planifié** | Fiches d’appui, index par test RGAA, connecteur ACT, corrections de référence, CI démo |
-| **À décider** | URL exacte des index (`/act/`, index tests RGAA), version RGAA de référence par défaut |
-| **Hors périmètre** | Outil d’audit, verdict sur un site client, republication de mails, conseil juridique |
+| **Existant** | Corpus Not (~2016), guide auditeur, index WCAG / outils, **Support** pilote (`/support/`), index RGAA partiel, fiches ACT (aperçu + test cases) |
+| **En cours** | Étoffer Support et `rgaa_index.yaml` ; assets démo hérités ; généralisation index autres référentiels **si** contribution |
+| **À décider** | Priorité des prochaines règles ACT ; 2ᵉ référentiel indexé (BITV, 508…) |
+| **Hors périmètre** | Outil d’audit, verdict sur un site client, miroir intégral RGAA/ACT, conseil juridique |
+
+**Synthèse à jour** : [PROPOSITION-PROJET.md](PROPOSITION-PROJET.md) · [CADRAGE-WCAG-RGAA-ACT.md](CADRAGE-WCAG-RGAA-ACT.md).
+
+**Rappel (2026)** : les tests **RGAA** implémentent WCAG ; le lien éditorial a11yNot passe par **techniques / failures** et **ACT**. Ni WCAG ni RGAA ne sont ordonnés pour le passage d’audit — le site vise **Support + ACT** en entrée, **Nots** en démo annexe, index RGAA en **lookup**.
 
 Le corpus Not **2016 n’est pas modifié** par ce cadrage ; l’**enveloppe éditoriale** et les **fiches** peuvent évoluer.
 
 ## Pitch et limites (à afficher côté contenu)
 
-**a11yNot FR** propose des **contre-exemples volontaires** et des **fiches pédagogiques** pour aider à **comprendre**, **questionner** et **documenter** une vérification d’accessibilité (WCAG / RGAA). Il **ne prononce pas** de verdict sur un site audité et **ne remplace** ni le [référentiel RGAA](https://design.numerique.gouv.fr), ni la méthode d’évaluation, ni le jugement de l’auditeur.
+**a11yNot FR** propose des **contre-exemples volontaires** et des **fiches pédagogiques** (Support, ACT) pour **comprendre**, **questionner** et **documenter** une vérification (WCAG d’abord ; RGAA en **option** France). Il **ne prononce pas** de verdict sur un site audité et **ne remplace** ni le [référentiel RGAA](https://accessibilite.numerique.gouv.fr/), ni la méthode d’évaluation, ni le jugement de l’auditeur.
 
 | Notion | Sur a11yNot FR | Sur un site en audit |
 | --- | --- | --- |
@@ -36,20 +40,20 @@ a11yNot FR reste un **référentiel d’appui** : illustrations, checklists, for
 - Chrome du site conforme ; usage **formation / calibration**, pas preuve sur le client.
 - Open source, contributions ciblées ([guide auditeur](../content/guide-auditeur.md) publié).
 
-## Ce qu’on améliore (planifié)
+## Couche Support (en place + extension)
 
-Trois types de ressource, indexés en priorité par **test RGAA** (ex. 1.1.5), avec liens **WCAG** et, le cas échéant, **critère RGAA** :
+Trois types de ressource ; indexation **WCAG / ACT** en priorité ; **test RGAA** en option via `reference/rgaa/` :
 
 | Type | Statut | Rôle | Démo |
 | --- | --- | --- | --- |
 | **Not** | Existant | Illustrer un type d’échec ; calibrer l’œil / l’outil | KO volontaire |
-| **Fiche auditeur** | Planifié | Questions, preuves, renvois tests / ACT | Optionnelle |
-| **Fiche situation** | Planifié | Doute **sans** démo isolée (contexte, processus) | Non |
+| **Fiche note / ACT** | Pilote | Questions, ACT (visuel + extrait W3C), renvois officiels | Overlay ou page `/support/` |
+| **Fiche situation** | Pilote | Doute **sans** démo isolée (contexte, processus) | Non |
 
 Modèle de fiche **planifié** (tous publics, structure unique) :
 
 1. **En bref** — langage accessible (chef de projet, étudiant).
-2. **Ce que le test RGAA demande** — lien [DesignGouv](https://design.numerique.gouv.fr) (libellé officiel, **sans recopie intégrale**).
+2. **Ce que le test RGAA demande** — lien [critères et tests](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) (libellé officiel, **sans recopie intégrale**).
 3. **Questions pour trancher sur le terrain** — applicabilité, NA : **dépend du contexte** ; le détail reste la source officielle.
 4. **Illustration** — lien Not / snippet / aucune (badge *illustration partielle*).
 5. **Piste de correction (référence)** — **une voie didactique**, non garantie ; caveats.
@@ -66,12 +70,12 @@ En audit RGAA, l’**unité opérationnelle** est le **test** (ex. critère 1.1,
 | --- | --- |
 | 1 Not → plusieurs tests RGAA | Un `img` sans `alt` peut éclairer 1.1.1, pas 1.1.5 (SVG) |
 | 1 test → plusieurs Nots / aucun | 1.1.8 (canvas) vs corpus F* historique |
-| 1 test → plusieurs SC WCAG | Via `references` du référentiel officiel |
-| 1 SC WCAG → plusieurs tests RGAA | Contenu non textuel éclaté en tests distincts |
+| 1 test → plusieurs Critères WCAG | Via `references` du référentiel officiel |
+| 1 Critères WCAG → plusieurs tests RGAA | Contenu non textuel éclaté en tests distincts |
 
 **Navigation planifiée (sobre)** : recherche ou listes **existantes** (WCAG, outils) enrichies de métadonnées `rgaa_tests[]` ; **option** : page index unique listant tests prioritaires (lien DesignGouv par test). **Pas** de parcours séparés par persona.
 
-**Applicabilité et NA** : l’absence de Not, l’absence d’alerte outil sur la démo, ou une fiche « situation » **ne prouvent pas** qu’un test est NA sur le site client. L’évaluation NA / applicable relève de la **méthode d’audit** et du **contexte** ([documentation RGAA](https://design.numerique.gouv.fr)).
+**Applicabilité et NA** : l’absence de Not, l’absence d’alerte outil sur la démo, ou une fiche « situation » **ne prouvent pas** qu’un test est NA sur le site client. L’évaluation NA / applicable relève de la **méthode d’audit** et du **contexte** ([accessibilite.numerique.gouv.fr](https://accessibilite.numerique.gouv.fr/)).
 
 ## Versions du référentiel RGAA
 
@@ -97,7 +101,7 @@ Veille communautaire ([liste RGAA Renater](https://groupes.renater.fr/sympa/info
 
 ## Connecteur ACT (renvoi)
 
-Voir [CONNECTEUR-ACT.md](CONNECTEUR-ACT.md). Rappel : règles ACT **informatives**, **partielles**, parfois **technologie-spécifiques** ; source canonique W3C. Un **passed** ACT **ne prouve pas** à lui seul la conformité d’un SC WCAG ni d’un test RGAA.
+Voir [CONNECTEUR-ACT.md](CONNECTEUR-ACT.md). Rappel : règles ACT **informatives**, **partielles**, parfois **technologie-spécifiques** ; source canonique W3C. Un **passed** ACT **ne prouve pas** à lui seul la conformité d’un Critères WCAG ni d’un test RGAA.
 
 ## Qualité des démos et corrections (renvoi)
 
@@ -123,7 +127,7 @@ Aucun statut `confirmed` ne peut être **déduit** d’une fiche a11yNot, d’un
 
 ## Phrase produit (externe)
 
-« a11yNot FR : contre-exemples et fiches pour **apprendre**, **se questionner** et **rédiger une preuve** en audit WCAG/RGAA — **sans** conclure à votre place. »
+« a11yNot FR : contre-exemples WCAG et fiches Support (ACT, auditeur) pour **apprendre**, **calibrer un outil** et **rédiger une preuve** — **sans** conclure à votre place. RGAA et autres grilles : **ponts optionnels**, pas miroir officiel. »
 
 ## Prochaines étapes (planifié)
 

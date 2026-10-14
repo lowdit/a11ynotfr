@@ -1,0 +1,18 @@
+{{- $scs := .Page.Params.wcag_sc | default slice -}}
+{{- if .Get "sc" -}}
+  {{- $scs = split (.Get "sc") "," -}}
+{{- end -}}
+{{- $gen := site.Data.a11ynot.wcag_meta.sc_names | default dict -}}
+{{- $extra := site.Data.a11ynot.wcag_sc_fr | default dict -}}
+<ul class="a11ynot-wcag-sc-list" lang="fr">
+  {{- range $scs }}
+  {{- $id := trim . " " -}}
+  {{- $fr := index $gen $id | default (index $extra $id) -}}
+  <li>
+    <strong>Critère {{ $id }}</strong>
+    {{- with $fr }} — {{ $fr }}{{- else -}}
+    <span lang="en"> — {{ i18n "wcag_sc_name_missing" }}</span>
+    {{- end }}
+  </li>
+  {{- end }}
+</ul>

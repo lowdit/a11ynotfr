@@ -1,0 +1,10 @@
+{{/* Titre + navigation principale (sous l’en-tête de page) */}}
+<section class="page-header{{ with .Params.page_header_class }} {{ . }}{{ end }}">
+  <h1 class="page-header-title">{{ .Title }}</h1>
+  {{- if .Params.act_rule_id -}}
+  {{ partial "a11ynot/act-fiche-header-desc.html" . }}
+  {{- else -}}
+  {{- with .Description }}<p class="page-header-desc">{{ . | markdownify }}</p>{{ end }}
+  {{- end -}}
+  {{ partial "a11ynot/nav-primary.html" . }}
+</section>

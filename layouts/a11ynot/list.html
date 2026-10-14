@@ -2,17 +2,13 @@
 {{- partial "utils/nav-depth" . -}}
 {{ partial "a11ynot/styles.html" . }}
 <div class="a11ynot-site container a11ynot-scope">
-  <section class="page-header">
-    <h1 class="page-header-title">{{ .Title }}</h1>
-    {{- with .Description }}<p class="page-header-desc">{{ . | markdownify }}</p>{{ end }}
-    {{ partial "a11ynot/nav.html" . }}
-  </section>
+  {{ partial "a11ynot/page-header-shell.html" . }}
 
   <section class="markdown">
     {{ with .Content }}{{ . }}{{ end }}
 
     {{- if .IsSection }}
-      {{- if eq .RelPermalink "/wcag/" }}
+      {{- if eq .Section "wcag" }}
         {{- $wcagData := site.Data.a11ynot.wcag_meta -}}
         {{- $meta := $wcagData.by_criterion | default slice -}}
         <p class="a11ynot-list-intro">Exemples classés par <strong>critère WCAG 2.0</strong>. Chaque carte mène à une démo d’échec documentée par le W3C.</p>
@@ -26,13 +22,13 @@
           </ul>
         </section>
         {{- end }}
-      {{- else if eq .RelPermalink "/outils/" }}
-        {{- $outilsMeta := site.Data.a11ynot.outils_meta -}}
+      {{- else if eq .Section "tools" }}
+        {{- $outilsMeta := site.Data.a11ynot.tools_meta -}}
         {{- $themes := $outilsMeta.by_theme | default slice -}}
         <p class="a11ynot-list-intro">Contre-exemples calibrés sur les règles <strong>Accessibility Developer Tools</strong> (Chrome), repérables par <strong>axe</strong>, <strong>WAVE</strong>, etc.</p>
         {{- range $themes }}
         <section class="a11ynot-criterion-block">
-          <h2 id="outils-{{ .id | anchorize }}">{{ .name_fr }}</h2>
+          <h2 id="tools-{{ .id | anchorize }}">{{ .name_fr }}</h2>
           <ul class="a11ynot-cards" role="list">
             {{- range .examples }}
             {{ partial "a11ynot/card-link.html" . }}

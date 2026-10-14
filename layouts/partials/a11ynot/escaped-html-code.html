@@ -1,0 +1,2 @@
+{{/* Affichage stable du HTML source dans <pre><code> — ne pas retirer safeHTML */}}
+{{- with . -}}{{- . | htmlEscape | safeHTML -}}{{- end -}}

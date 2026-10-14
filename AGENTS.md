@@ -6,9 +6,12 @@ Méthode commune : [`../lowtech-dev-method/`](../lowtech-dev-method/).
 
 ## Intention
 
-- Publier des **Nots** (démos d’échec isolées) + fiches auditeur.
-- Accueillir des **contributions** (contenu, traductions, nouveaux Nots) via GitHub.
-- Rester **accessible** sur le chrome du site ; les zones `.rendered-not` restent volontairement défectueuses.
+- **Nots** : démos d’échec isolées (corpus gelé) + couche **Support** (`content/support/`) : ACT W3C, notes, situations — **sans verdict** sur un site client.
+- **Canon** : critères **WCAG** + règles **ACT** ; **RGAA** et autres grilles = index optionnels (`reference/`, YAML).
+- **Contributions** via GitHub (Markdown fiches, métadonnées `data/a11ynot/`).
+- Chrome du site accessible ; zones `.rendered-not` volontairement défectueuses.
+
+Proposition recentrée : [`docs/PROPOSITION-PROJET.md`](docs/PROPOSITION-PROJET.md).
 
 ## Zones
 

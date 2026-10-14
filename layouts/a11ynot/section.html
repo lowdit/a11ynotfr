@@ -1,0 +1,11 @@
+{{/* Sections avec layout a11ynot (ex. reference/rgaa) — même chrome que list */}}
+{{ define "main" }}
+{{- partial "utils/nav-depth" . -}}
+{{ partial "a11ynot/styles.html" . }}
+<div class="a11ynot-site container a11ynot-scope">
+  {{ partial "a11ynot/page-header-shell.html" . }}
+  <section class="markdown generic-single">
+    {{ .Content }}
+  </section>
+</div>
+{{ end }}

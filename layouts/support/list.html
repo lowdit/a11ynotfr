@@ -1,0 +1,31 @@
+{{ define "main" }}
+{{- partial "utils/nav-depth" . -}}
+{{ partial "a11ynot/styles.html" . }}
+<div class="a11ynot-site container a11ynot-scope">
+  {{ partial "a11ynot/page-header-shell.html" . }}
+  <section class="markdown">
+    {{ .Content }}
+    {{- range .Sections }}
+    <h2>{{ .Title }}</h2>
+    {{- with .Description }}<p class="a11ynot-list-intro">{{ . | markdownify }}</p>{{ end }}
+    <ul class="a11ynot-cards" role="list">
+      {{- range .Pages }}
+      <li class="a11ynot-cards-item">
+        {{ partial "a11ynot/card.html" . }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+    {{- if .Pages }}
+    <h2>{{ i18n "support_other_pages" }}</h2>
+    <ul class="a11ynot-cards" role="list">
+      {{- range .Pages }}
+      <li class="a11ynot-cards-item">
+        {{ partial "a11ynot/card.html" . }}
+      </li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </section>
+</div>
+{{ end }}

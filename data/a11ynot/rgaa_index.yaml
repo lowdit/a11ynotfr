@@ -1,0 +1,42 @@
+# Optional FR audit index — ids only. Primary index: WCAG SC + act_rule_id on each sheet.
+version_ref: "4.1.2"
+
+tests:
+  "1.1.1":
+    coverage: illustration
+    wcag_sc: ["1.1.1"]
+    not_ids: ["F65"]
+    support_paths:
+      - "support/notes/f65"
+      - "support/act/23a2a8"
+  "6.1.1":
+    coverage: partiel
+    wcag_sc: ["2.4.4", "4.1.2"]
+    not_ids: ["F89"]
+    support_paths:
+      - "support/notes/f89"
+      - "support/act/c487ae"
+  "6.1.4":
+    coverage: partiel
+    wcag_sc: ["2.4.4", "4.1.2"]
+    not_ids: ["F89"]
+    support_paths:
+      - "support/notes/f89"
+      - "support/act/c487ae"
+  # Mapping test → WCAG à confirmer sur accessibilite.numerique.gouv.fr
+  "11.10.1":
+    coverage: situation
+    wcag_sc: ["3.3.2"]
+    not_ids: []
+    support_paths:
+      - "support/situations/identity-field-format"
+
+situations:
+  - id: identity-field-format
+    support_path: "support/situations/identity-field-format"
+
+act_rules:
+  c487ae:
+    support_path: "support/act/c487ae"
+    wcag_sc: ["2.4.4", "4.1.2"]
+    related_not_ids: ["F89"]

@@ -42,7 +42,7 @@ Aucune règle ACT, outil automatique ou fiche a11yNot **ne se substitue** à l�
 ## Trois registres (ne pas confondre)
 
 ```
-Tests RGAA / SC WCAG
+Tests RGAA / Critères WCAG
         │
         ├── Failure techniques (F*)     → Nots WCAG existants
         ├── ACT Rules (id hex)          → Fiches ACT-FR (planifié)
@@ -50,7 +50,7 @@ Tests RGAA / SC WCAG
 ```
 
 - **Failure (F*)** : contre-exemple historique — **existant**.
-- **ACT** : procédure d’évaluation atomique — lien **plusieurs-à-plusieurs** avec tests RGAA et SC WCAG.
+- **ACT** : procédure d’évaluation atomique — lien **plusieurs-à-plusieurs** avec tests RGAA et Critères WCAG.
 - **Not** : illustration optionnelle ; peut couvrir **une partie** d’une règle ACT seulement.
 
 ## Fiche ACT-FR (planifié) — structure multi-public

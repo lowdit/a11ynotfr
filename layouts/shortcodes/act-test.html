@@ -1,0 +1,51 @@
+{{- $rule := .Get "rule" -}}
+{{- $id := .Get "id" -}}
+{{- $showPreview := ne (.Get "preview") "false" -}}
+{{- $data := site.Data.a11ynot.act_test_cases -}}
+{{- with index $data $rule -}}
+{{- $w3c := .w3c -}}
+{{- $nameEn := .name_en -}}
+{{- with index .cases $id -}}
+{{- $case := . -}}
+{{- $badgeKey := printf "act_badge_%s" $case.result -}}
+<figure class="a11ynot-act-case a11ynot-act-case--{{ $case.result }}">
+  <figcaption class="a11ynot-act-case-head">
+    <span class="a11ynot-badge a11ynot-badge--act-{{ $case.result }}">{{ i18n $badgeKey }}</span>
+    <p class="a11ynot-act-case-title">{{ $case.label }}</p>
+    <p class="a11ynot-act-case-meta">
+      {{- with $nameEn -}}
+      <a href="{{ $w3c }}" hreflang="en" lang="en">{{ . }}</a>
+      {{- else -}}
+      <a href="{{ $w3c }}" hreflang="en" lang="en">{{ i18n "fiche_link_act" }}</a>
+      {{- end -}}
+      <span lang="fr"> — {{ i18n "act_case_rule_w3c" }}</span>
+    </p>
+  </figcaption>
+  {{- if $showPreview }}
+  <section class="a11ynot-act-case-block" aria-labelledby="act-preview-{{ $rule }}-{{ $id }}">
+    <h4 class="a11ynot-act-case-block-title" id="act-preview-{{ $rule }}-{{ $id }}">{{ i18n "act_case_preview" }}</h4>
+    {{- $preview := $case.preview_html | default $case.html -}}
+    {{- with $preview }}
+    <div class="a11ynot-act-case-preview rendered-not">
+      {{ . | safeHTML }}
+    </div>
+    {{- end }}
+    {{- with $case.preview_note }}
+    <p class="a11ynot-act-case-preview-note">{{ . | markdownify }}</p>
+    {{- end }}
+  </section>
+  {{- end }}
+  <section class="a11ynot-act-case-block" aria-labelledby="act-code-{{ $rule }}-{{ $id }}">
+    <h4 class="a11ynot-act-case-block-title" id="act-code-{{ $rule }}-{{ $id }}">{{ i18n "act_case_code" }}</h4>
+    <pre><code class="language-html">{{ partial "a11ynot/escaped-html-code.html" $case.html }}</code></pre>
+  </section>
+  {{- with $case.related_not_id }}
+  <p class="a11ynot-act-case-not"><a href="{{ printf "/wcag/w3-%s/" (lower .) | relURL }}">{{ i18n "act_case_not_demo" }} <code>{{ . }}</code></a></p>
+  {{- end }}
+</figure>
+{{- else -}}
+<p><em>act-test : case « {{ $id }} » introuvable pour {{ $rule }}.</em></p>
+{{- end -}}
+{{- else -}}
+<p><em>act-test : règle « {{ $rule }} » introuvable.</em></p>
+{{- end -}}
