@@ -23,7 +23,7 @@ Synthèse détaillée : **[CADRAGE-WCAG-RGAA-ACT.md](CADRAGE-WCAG-RGAA-ACT.md)**
 
 | Pilier | Rôle | État |
 | --- | --- | --- |
-| **Support (ACT, notes, situations)** | Unités de **raisonnement** et de **test W3C** ; cœur éditorial **cible** | **En cours** — pilotes F65, F89, ACT, 1 situation |
+| **Support (ACT, notes, situations, composants)** | Unités de **raisonnement** et de **test W3C** ; entrée **composant** inspirée [TetraLogical ACL](https://tetralogical.com/resources/accessible-components-library/) — voir [`CAS-COMPOSANTS-ACL.md`](CAS-COMPOSANTS-ACL.md) | **En cours** — pilotes F65, F89, ACT, 1 situation ; fil composants **proposé** |
 | **Canon technique** | **WCAG** + **[ACT Rules](https://www.w3.org/WAI/standards-guidelines/act/rules/)** (W3C) | Priorité de référence |
 | **Nots** | Démo d’**une** failure dans `.rendered-not` (corpus ~2016, **gelé**) — **annexe** « voir / calibrer » | Publié — `/wcag/`, `/tools/` |
 | **Référentiels** | Index **partiel** (lookup test → ressources) — **RGAA**, **RAWeb**, **RAAM** | Optionnel, pas fil conducteur |
