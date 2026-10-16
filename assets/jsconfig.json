@@ -2,7 +2,7 @@
  "compilerOptions": {
   "paths": {
    "*": [
-    "../themes/higo/assets/*"
+    "../../../../../../var/folders/ks/zb_1jxjn4zz1fyg_7sp6npx40000gn/T/cursor-sandbox-cache/17bafc41891fd595745a040e7c2c6b1a/go-mod/github.com/lowdit/higo@v0.8.6/assets/*"
    ]
   }
  }

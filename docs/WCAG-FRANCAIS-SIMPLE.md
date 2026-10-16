@@ -52,7 +52,15 @@ La partie courte reste visible en premier ; les détails techniques peuvent suiv
 - Faire relire chaque fiche par une personne compétente en accessibilité avant publication ; idéalement, vérifier la compréhension auprès d’un apprenant non spécialiste.
 - Respecter les droits de réutilisation : citer les sources et rédiger le contenu a11yNot sans reprendre de longs passages d’une ressource tierce.
 
-## Pilote proposé
+## Pilote en cours (2026-10-16)
+
+Première fiche **Révision** publiée sur le site (gabarit connaissance de test, pas résumé « français simple » seul) :
+
+- [Authentification accessible — 3.3.8 / 3.3.9](../content/support/revisions/authentification-accessible.md) (`/support/revisions/authentification-accessible/`)
+
+Les futures explications « en une phrase » pour ces SC peuvent **renvoyer** vers cette fiche pour la partie tests / remontée.
+
+## Pilote proposé (couche résumé)
 
 Ne pas rédiger d’emblée une fiche pour chaque critère. Choisir **trois critères** qui :
 

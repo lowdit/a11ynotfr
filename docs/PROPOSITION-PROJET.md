@@ -75,7 +75,7 @@ WCAG + ACT (W3C)                    ← canon
 
 ## Publics (un seul site, pas de personas séparés)
 
-Auditeur, étudiant, référent, chef de projet : même fiche, structure **En bref** → détail → **Limites** + disclaimer visible.
+Auditeur, étudiant, référent, chef de projet : même fiche, structure **En bref** → détail → **Limites** + disclaimer visible. Le gabarit détaillé « connaissance de test » (tests auto/manuel, reproduction client, modèle de remontée, couche AT informative) est dans **[PROTOCOLE-VERIFICATION-FICHE.md](PROTOCOLE-VERIFICATION-FICHE.md)** — pilote [f65.md](../content/support/notes/f65.md).
 
 ## Contributions ouvertes
 
@@ -108,6 +108,7 @@ Verdict audit client, CI moteur ACT, traduction des ~84 règles ACT, scraping ma
 | Navigation, Not / Support / situation | [NAVIGATION-ET-TYPES-CONTENU.md](NAVIGATION-ET-TYPES-CONTENU.md) |
 | Explications WCAG en français simple | [WCAG-FRANCAIS-SIMPLE.md](WCAG-FRANCAIS-SIMPLE.md) |
 | Vision auditeur, déontologie | [VISION-AIDE-AUDIT.md](VISION-AIDE-AUDIT.md) |
+| Gabarit fiche test (sans verdict) | [PROTOCOLE-VERIFICATION-FICHE.md](PROTOCOLE-VERIFICATION-FICHE.md), [REFERENCES-LECTEURS-ECRAN.md](REFERENCES-LECTEURS-ECRAN.md) |
 | ACT | [CONNECTEUR-ACT.md](CONNECTEUR-ACT.md), [ACT-IN-PROJECT.md](ACT-IN-PROJECT.md), [ACT-TEST-CASES.md](ACT-TEST-CASES.md) |
 | Fiches / option D | [ARCHITECTURE-OPTION-D-I18N.md](ARCHITECTURE-OPTION-D-I18N.md), [FICHES-EXEMPLES-ET-OPTIONS.md](FICHES-EXEMPLES-ET-OPTIONS.md) |
 | Démos | [QUALITE-DEMOS-ET-CORRECTIONS.md](QUALITE-DEMOS-ET-CORRECTIONS.md) |

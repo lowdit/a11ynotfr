@@ -32,6 +32,7 @@ La note seule (`/support/notes/f65/`) = le bloc « Fiche auditeur » sur le Not 
 | **ACT** | [Règles ACT](/support/act/) | Unité de test W3C — **priorité** |
 | **Note** | [Notes](/support/notes/) | Fiche auditeur liée à une failure (F65, F89…) |
 | **Situation** | [Situations](/support/situations/) | Sans Not honnête — rare, volontairement |
+| **Révision** | [Révisions WCAG](/support/revisions/) | Critère transverse (souvent WCAG 2.2) — **sans** Not obligatoire |
 
 [Navigation et types de contenu](https://github.com/lowdit/a11ynotfr/blob/master/docs/NAVIGATION-ET-TYPES-CONTENU.md)
 
@@ -46,5 +47,6 @@ La note seule (`/support/notes/f65/`) = le bloc « Fiche auditeur » sur le Not 
 - [ACT c487ae](/support/act/c487ae/) · [Note F89](/support/notes/f89/) · [Not F89](/wcag/w3-f89/) (démo)
 - [ACT 23a2a8](/support/act/23a2a8/) · [Note F65](/support/notes/f65/) · [Not F65](/wcag/w3-f65/) (démo)
 - [Situation format identité](/support/situations/identity-field-format/) (test 11.10.1 — sans Not)
+- [Révision — Authentification accessible](/support/revisions/authentification-accessible/) (WCAG 3.3.8 / 3.3.9)
 
 [Parcours formateur](/formateur/) · [Guide auditeur](/auditor-guide/) · [Contribuer](/contribute/).

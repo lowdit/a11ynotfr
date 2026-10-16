@@ -36,6 +36,7 @@ Cette version française ajoute navigation, cadre pédagogique et **fiches audit
 | **Fiche ACT** | Règle W3C, test cases, calibration | **1** — unité de test la plus portable |
 | **Note Support** | Questions auditeur, preuve, RGAA optionnel | **1** — même texte que sous le Not si failure liée |
 | **Situation** | Sans micro-démo honnête | Quand pas de Not/ACT adapté |
+| **Révision** | Critère WCAG (ex. auth 3.3.8) sans Not | Quand le sujet est **processus**, pas une failure isolée |
 | **Not** | Failure **visible** + « Comprendre cet exemple » | **Optionnel** — voir / calibrer l’outil |
 
 **RGAA :** test sur la [grille officielle](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) → [index a11yNot](/reference/rgaa/) (lookup) → **ACT / note / situation** ; Not si vous avez besoin de la démo. Le test RGAA **implémente** WCAG via des tests techniques — le raccord a11yNot passe surtout par **failures** et **ACT**, pas par « parcourir le site comme le PDF RGAA ».

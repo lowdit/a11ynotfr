@@ -19,7 +19,7 @@ En cas de doute sur le site : **ce fichier** + page [Support](../content/support
 
 Les référentiels WCAG et RGAA ne sont **pas** ordonnés pour le passage d’audit. En pratique : **thème métier** (formulaires, nav…) ou **familles ACT**. a11yNot doit **aider** ces parcours (cible : pages thème ACT), pas imposer la numérotation RGAA ou l’ordre des principes WCAG.
 
-## Les quatre types
+## Les types de contenu Support (+ Not annexe)
 
 ### 1. Fiche ACT (`support/act/`) — priorité cible
 
@@ -38,7 +38,13 @@ Les référentiels WCAG et RGAA ne sont **pas** ordonnés pour le passage d’au
 - **Quoi :** cas **sans** micro-démo HTML honnête.
 - **Quand :** index ou analyse indique **pas** de Not pertinent.
 
-### 4. Not (WCAG ou Outils) — annexe « démo »
+### 4. Révision (`support/revisions/`) — pilote
+
+- **Quoi :** fiche **critère WCAG** (souvent 2.2), gabarit [PROTOCOLE-VERIFICATION-FICHE.md](PROTOCOLE-VERIFICATION-FICHE.md), **sans** Not obligatoire.
+- **Quand :** authentification, parcours multi-étapes, sujets où une démo `.rendered-not` serait **trompeuse**.
+- **Pas** un moteur « une page par critère WCAG » — contributions au fil de l’eau.
+
+### 5. Not (WCAG ou Outils) — annexe « démo »
 
 - **Quoi :** **failure** illustrée (zone `.rendered-not`) + « Comprendre cet exemple ».
 - **Quand :** **voir** la faute, **calibrer** axe/WAVE — **après** ou **à côté** de la fiche ACT/note, pas comme hub obligatoire.

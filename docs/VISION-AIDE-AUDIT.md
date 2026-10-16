@@ -50,15 +50,7 @@ Trois types de ressource ; indexation **WCAG / ACT** en priorité ; **test RGAA*
 | **Fiche note / ACT** | Pilote | Questions, ACT (visuel + extrait W3C), renvois officiels | Overlay ou page `/support/` |
 | **Fiche situation** | Pilote | Doute **sans** démo isolée (contexte, processus) | Non |
 
-Modèle de fiche **planifié** (tous publics, structure unique) :
-
-1. **En bref** — langage accessible (chef de projet, étudiant).
-2. **Ce que le test RGAA demande** — lien [critères et tests](https://accessibilite.numerique.gouv.fr/methode/criteres-et-tests/) (libellé officiel, **sans recopie intégrale**).
-3. **Questions pour trancher sur le terrain** — applicabilité, NA : **dépend du contexte** ; le détail reste la source officielle.
-4. **Illustration** — lien Not / snippet / aucune (badge *illustration partielle*).
-5. **Piste de correction (référence)** — **une voie didactique**, non garantie ; caveats.
-6. **Limites de cette fiche** — ce qu’elle ne couvre pas (parcours, échantillon, autre test du même critère).
-7. **Références** — WCAG SC, techniques, ACT (si fiche ACT), version RGAA visée.
+Modèle de fiche **en place** (tous publics) : **[PROTOCOLE-VERIFICATION-FICHE.md](PROTOCOLE-VERIFICATION-FICHE.md)** (sections En bref, À prendre en compte, Tests, Reproduire sur le client, Remontée, Lecteurs d’écran informatif, Limites, Références). Pilote : fiche Support F65. Couche AT : [REFERENCES-LECTEURS-ECRAN.md](REFERENCES-LECTEURS-ECRAN.md).
 
 ## Indexation RGAA : le **test** comme ancrage
 
