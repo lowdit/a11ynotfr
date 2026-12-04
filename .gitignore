@@ -12,3 +12,6 @@ go.sum
 # Python (scripts de génération)
 scripts/.venv
 scripts/__pycache__
+
+# Hugo/IDE généré (chemin sandbox)
+assets/jsconfig.json
