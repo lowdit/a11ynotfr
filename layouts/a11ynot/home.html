@@ -17,37 +17,37 @@
     {{- $supportCount := len (where site.RegularPages "Section" "eq" "support") -}}
 
     <div class="a11ynot-home-actions">
-      <a class="a11ynot-home-action a11ynot-home-action--primary" href="{{ "/wcag/" | relURL }}">
+      <a class="a11ynot-home-action a11ynot-home-action--primary" href="{{ "wcag/" | relURL }}">
         <span class="a11ynot-home-action-label">WCAG 2.0 par critère</span>
         <span class="a11ynot-home-action-meta">{{ len $wcagData.by_criterion }} critères · {{ len $wcagPages }} démos Not</span>
       </a>
-      <a class="a11ynot-home-action a11ynot-home-action--support" href="{{ "/support/" | relURL }}">
+      <a class="a11ynot-home-action a11ynot-home-action--support" href="{{ "support/" | relURL }}">
         <span class="a11ynot-home-action-label">Support de test</span>
         <span class="a11ynot-home-action-meta">Fiches ACT, notes auditeur, situations · {{ $supportCount }} entrées</span>
       </a>
-      <a class="a11ynot-home-action" href="{{ "/tools/" | relURL }}">
+      <a class="a11ynot-home-action" href="{{ "tools/" | relURL }}">
         <span class="a11ynot-home-action-label">Règles outils (Chrome ADT)</span>
         <span class="a11ynot-home-action-meta">{{ len $outilsMeta.nots }} démos AX_*</span>
       </a>
-      <a class="a11ynot-home-action a11ynot-home-action--reference" href="{{ "/reference/" | relURL }}">
+      <a class="a11ynot-home-action a11ynot-home-action--reference" href="{{ "reference/" | relURL }}">
         <span class="a11ynot-home-action-label">Référentiels</span>
         <span class="a11ynot-home-action-meta">RGAA, RAWeb, RAAM — ponts vers WCAG</span>
       </a>
     </div>
 
-    <p class="a11ynot-list-intro"><a href="{{ "/formateur/" | relURL }}">Parcours formateur (pilote)</a> — séance ~90 min sur les ressources publiées.</p>
+    <p class="a11ynot-list-intro"><a href="{{ "formateur/" | relURL }}">Parcours formateur (pilote)</a> — séance ~90 min sur les ressources publiées.</p>
 
     <h2 class="a11ynot-home-examples-title">Exemples à parcourir</h2>
     <ul class="a11ynot-home-examples" role="list">
-      <li><a href="{{ "/wcag/w3-f89/" | relURL }}">Not F89</a> — lien-image sans nom + <a href="{{ "/support/act/c487ae/" | relURL }}">fiche ACT (lien)</a></li>
-      <li><a href="{{ "/wcag/w3-f65/" | relURL }}">Not F65</a> — image sans <code>alt</code> + <a href="{{ "/support/act/23a2a8/" | relURL }}">fiche ACT (image)</a></li>
-      <li><a href="{{ "/support/situations/identity-field-format/" | relURL }}">Situation formulaire</a> — <a href="{{ "/reference/rgaa/" | relURL }}">test RGAA 11.10.1</a> (index)</li>
+      <li><a href="{{ "wcag/w3-f89/" | relURL }}">Not F89</a> — lien-image sans nom + <a href="{{ "support/act/c487ae/" | relURL }}">fiche ACT (lien)</a></li>
+      <li><a href="{{ "wcag/w3-f65/" | relURL }}">Not F65</a> — image sans <code>alt</code> + <a href="{{ "support/act/23a2a8/" | relURL }}">fiche ACT (image)</a></li>
+      <li><a href="{{ "support/situations/identity-field-format/" | relURL }}">Situation formulaire</a> — <a href="{{ "reference/rgaa/" | relURL }}">test RGAA 11.10.1</a> (index)</li>
     </ul>
   </section>
 
   <p class="a11ynot-credits">
     <a href="{{ site.Params.github }}">Contribuer sur GitHub</a>
-    · <a href="{{ "/auditor-guide/" | relURL }}">Guide auditeur</a>
+    · <a href="{{ "auditor-guide/" | relURL }}">Guide auditeur</a>
   </p>
 </div>
 {{ end }}

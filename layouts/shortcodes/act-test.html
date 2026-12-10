@@ -40,7 +40,7 @@
     <pre><code class="language-html">{{ partial "a11ynot/escaped-html-code.html" $case.html }}</code></pre>
   </section>
   {{- with $case.related_not_id }}
-  <p class="a11ynot-act-case-not"><a href="{{ printf "/wcag/w3-%s/" (lower .) | relURL }}">{{ i18n "act_case_not_demo" }} <code>{{ . }}</code></a></p>
+  <p class="a11ynot-act-case-not"><a href="{{ printf "wcag/w3-%s/" (lower .) | relURL }}">{{ i18n "act_case_not_demo" }} <code>{{ . }}</code></a></p>
   {{- end }}
 </figure>
 {{- else -}}

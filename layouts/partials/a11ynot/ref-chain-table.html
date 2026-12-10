@@ -19,12 +19,12 @@
       <th scope="row"><a href="{{ $testsURL }}">{{ $testId }}</a></th>
       <td>
         {{- with $row.wcag_sc }}
-        {{- range $i, $sc := . }}{{- if $i }}, {{ end }}<a href="{{ printf "/wcag/#wcag-%s" ($sc | anchorize) | relURL }}">{{ $sc }}</a>{{- end }}
+        {{- range $i, $sc := . }}{{- if $i }}, {{ end }}<a href="{{ printf "wcag/#wcag-%s" ($sc | anchorize) | relURL }}">{{ $sc }}</a>{{- end }}
         {{- else }}—{{ end }}
       </td>
       <td>
         {{- with $row.not_ids }}
-        {{- range $i, $nid := . }}{{- if $i }}, {{ end }}<a href="{{ printf "/wcag/w3-%s/" (lower $nid) | relURL }}"><code>{{ $nid }}</code></a>{{- end }}
+        {{- range $i, $nid := . }}{{- if $i }}, {{ end }}<a href="{{ printf "wcag/w3-%s/" (lower $nid) | relURL }}"><code>{{ $nid }}</code></a>{{- end }}
         {{- else }}—{{ end }}
       </td>
       <td>

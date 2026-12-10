@@ -2,7 +2,7 @@
 <li class="a11ynot-cards-item">
   <article class="a11ynot-card">
     <h3 class="a11ynot-card-title">
-      <a href="{{ .url }}">
+      <a href="{{ strings.TrimPrefix "/" .url | relURL }}">
         {{- with .failure_id }}<code>{{ . }}</code> — {{ end -}}
         {{- with .tool_id }}<code>{{ . }}</code> — {{ end -}}
         {{ .label_fr | default .title_fr }}
